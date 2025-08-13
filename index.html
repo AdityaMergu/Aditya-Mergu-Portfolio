@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Mergu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            /* Lightly Dark Theme Colors */
+            --dark-bg: #2c3e50;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --primary-color: #3498db; /* A cool, vibrant blue */
+            --secondary-color: #2ecc71; /* A fresh green/teal */
+            --text-light: #ecf0f1; /* Light gray for main text */
+            --text-medium: #bdc3c7; /* Muted gray for secondary text */
+            --glow-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color), 0 0 40px var(--primary-color);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, #2980b9 0%, transparent 50%),
+                        radial-gradient(circle at 90% 80%, #27ae60 0%, transparent 50%);
+            opacity: 0.3;
+            z-index: -1;
+            animation: background-glow 15s infinite alternate ease-in-out;
+        }
+        @keyframes background-glow {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        /* CSS for the background watermark */
+        body::after {
+            content: "Aditya Mergu";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 15vw;
+            font-weight: 700;
+            color: var(--text-light);
+            opacity: 0.05;
+            z-index: -2;
+            pointer-events: none;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color);
+        }
+        .glass-container {
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 1100px;
+            transition: transform 0.5s ease-in-out, box-shadow 0.5s ease;
+        }
+        .glass-container.hidden {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .glass-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .glass-container:hover {
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), var(--glow-shadow);
+        }
+        .navbar {
+            background-color: rgba(44, 62, 80, 0.7);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .navbar nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .nav-logo:hover {
+            color: var(--text-light);
+        }
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            margin-left: auto;
+        }
+        .navbar ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .navbar ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+        .navbar ul li a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        main {
+            padding-top: 5rem;
+        }
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: transparent;
+            box-shadow: none;
+            border: none;
+            animation: none;
+        }
+        .hero-content {
+            animation: slideInUp 1s ease-in-out;
+        }
+        @keyframes slideInUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 5px var(--primary-color));
+        }
+        .hero-content h2 {
+            font-size: 2rem;
+            color: var(--text-medium);
+            margin-top: 0.5rem;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin: 1rem 0 2rem;
+            max-width: 600px;
+            margin: 1rem auto 2rem;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50px;
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+        h3 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 2px var(--secondary-color));
+        }
+        #about, #contact {
+            text-align: center;
+        }
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        /* Updated style for skill badges */
+        .skill-badge {
+            background-color: var(--primary-color);
+            backdrop-filter: blur(5px);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            border: 1px solid var(--primary-color);
+            font-size: 1rem;
+            color: var(--text-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: bold;
+        }
+        .skill-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 8px var(--primary-color);
+        }
+        .skill-badge i {
+            margin-right: 0.5rem;
+            color: var(--text-light);
+        }
+        /* Projects grid styling for a single column on all views, no line */
+        #projects .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            position: relative;
+            padding: 1rem;
+        }
+        #projects .projects-grid::before {
+            display: none;
+        }
+        .project-card {
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: glow-border 5s infinite alternate;
+            margin-bottom: 2rem;
+        }
+        .project-card:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem; /* Adjust this value to control the spacing */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary-color), var(--secondary-color), transparent);
+            box-shadow: 0 0 5px var(--primary-color);
+            z-index: 1;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        @keyframes glow-border {
+            from { border-color: rgba(255, 255, 255, 0.1); }
+            to { border-color: rgba(52, 152, 219, 0.5); }
+        }
+        .project-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            justify-content: flex-start;
+        }
+        /* Updated style for project tech spans */
+        .project-tech span {
+            background-color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: bold;
+        }
+        .project-details ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+            text-align: left;
+        }
+        .project-details li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-medium);
+        }
+        .project-details li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+        .download-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .download-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--secondary-color);
+        }
+        .resume-highlights ul {
+            list-style: none;
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        .resume-highlights li {
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            transition: transform 0.3s ease;
+        }
+        .resume-highlights li:hover {
+            transform: translateX(5px);
+        }
+        .resume-highlights i {
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+        #contact form {
+            max-width: 600px;
+            margin: 2rem auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .form-group input, .form-group textarea {
+            background-color: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 0.8rem;
+            color: var(--text-light);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+        .form-group textarea {
+            resize: vertical;
+        }
+        .submit-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            color: white;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .submit-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .social-links a, .footer .social-icons a {
+            font-size: 2rem;
+            color: var(--text-light);
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .social-links a:hover, .footer .social-icons a:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 2rem;
+        }
+        .footer .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        /* New styles for professional experience section */
+        .experience-item {
+            text-align: left;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+        .experience-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        .experience-item h5 {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        .experience-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .experience-item li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+        .experience-item li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+        }
+        .virtual-internship {
+            display: block;
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        /* New styles for achievements section */
+        #achievements .resume-highlights ul {
+            justify-content: flex-start;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        /* Media Queries for Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .navbar nav {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem;
+            }
+            .nav-logo {
+                margin-bottom: 1rem;
+            }
+            .navbar ul {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.5rem;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                margin-left: 0;
+                padding: 0;
+            }
+            .navbar ul li {
+                text-align: center;
+                width: 100%;
+            }
+            .navbar ul li a {
+                padding: 0.5rem 0.2rem;
+                font-size: 0.8rem;
+                width: 100%;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+            .glass-container {
+                padding: 1.5rem;
+                margin: 1rem auto;
+            }
+            #projects .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            #projects .projects-grid::before {
+                display: none;
+            }
+            .project-card:not(:last-child)::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <nav>
+            <a href="#hero" class="nav-logo">Aditya Mergu</a>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#workshops">Workshops</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="glass-container">
+            <div class="hero-content">
+                <h1>Aditya Mergu</h1>
+                <h2></h2>
+                <p>Actively seeking an Engineering Role, crafting seamless digital experiences with code and creativity.</p>
+                <a href="#projects" class="cta-button">View My Work</a>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="glass-container" style="margin-top: 0;">
+            <h3>About Me</h3>
+            <div class="about-content">
+                <p>I'm a passionate and highly motivated Electronics and Communication Engineering student with a strong foundation in embedded systems, robotics, and software development. I have hands-on experience in developing innovative projects, including a Borewell Rescue Robot and a semi-autonomous Agribot, applying principles of circuit design and embedded programming. With a keen interest in generative AI and a proven track record of solving complex problems, I am actively seeking an engineering role where I can apply my technical skills and contribute to impactful projects. My diverse skill set in programming languages like C/C++, Java, and web technologies, combined with strong soft skills in project management and technical communication, makes me a collaborative and adaptable team player.</p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="glass-container">
+            <h3>Projects</h3>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card glass-effect">
+                    <h4>Borewell Rescue Robot</h4>
+                    <p>Engineered a robotic system with a custom cylindrical frame and specialized actuators for the safe extraction of individuals from narrow borewells. The system is controlled by a remote interface with RF modules and an HD camera for real-time video monitoring and two-way communication. I leveraged my skills in Robotic Design, Mechanical Design, Embedded Systems, Actuators, and Circuit Design to create a robust and efficient solution for this critical application.</p>
+                    <div class="project-tech">
+                        <span>Robotic Design</span>
+                        <span>Embedded Systems</span>
+                        <span>Remote Monitoring</span>
+                        <span>Mechanical Design</span>
+                        <span>Actuators</span>
+                        <span>Infrared (IR)</span>
+                        <span>Circuit Design</span>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-card glass-effect">
+                    <h4>Agribot, Semi-Autonomous Robot for Sustainable Farming</h4>
+                    <p>Developed a semi-autonomous Agribot designed to enhance sustainable farming practices. This robot integrates solar power and IoT technology to perform automated tasks such as seeding, weeding, and crop monitoring. It features a precision control system that utilizes sensor integration and servo motors, allowing for real-time monitoring via a mobile app and optimizing resource use to improve agricultural efficiency.</p>
+                    <div class="project-tech">
+                        <span>Robotics</span>
+                        <span>IoT</span>
+                        <span>Sensor Integration</span>
+                        <span>Automation</span>
+                        <span>Wireless Communications</span>
+                        <span>Solar Power Integration</span>
+                        <span>Mobile App Interface</span>
+                        <span>Real-time Monitoring</span>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="project-card glass-effect">
+                    <h4>Automatic Room Lighting System</h4>
+                    <p>I engineered and programmed an automated room lighting system using an Arduino Uno. The system utilizes a combination of infrared (IR) and ultrasonic sensors for precise occupancy detection. A 5V relay module is used for autonomous lighting control, which significantly enhances energy efficiency and user convenience. This project demonstrates my skills in Embedded C, circuit design, and problem-solving within the Arduino IDE environment.</p>
+                    <div class="project-tech">
+                        <span>Embedded C</span>
+                        <span>Arduino</span>
+                        <span>Infrared (IR)</span>
+                        <span>Ultrasonic Sensing</span>
+                        <span>Circuit Design</span>
+                        <span>Arduino IDE</span>
+                        <span>Problem Solving</span>
+                    </div>
+                </div>
+                <!-- Project 4 -->
+                <div class="project-card glass-effect">
+                    <h4>Automatic Street Light Prototype</h4>
+                    <p>Engineered and programmed a cost-effective, automated street lighting system to contribute to smart infrastructure. The system is built around an Arduino Uno and uses IR sensors to implement a motion-based logic in Embedded C/C++. This dynamic activation of LEDs resulted in significant energy savings and improved the longevity of the lamps, showcasing my expertise in embedded systems, circuit design, and efficient programming.</p>
+                    <div class="project-tech">
+                        <span>Embedded C/C++</span>
+                        <span>Embedded Systems</span>
+                        <span>Circuit Design</span>
+                        <span>Infrared (IR)</span>
+                        <span>Arduino IDE</span>
+                        <span>Problem Solving</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="glass-container">
+            <h3>Technical Skills</h3>
+            <div class="about-content">
+                <div class="skills-grid">
+                    <div class="skill-badge"><i class="fab fa-html5"></i> HTML</div>
+                    <div class="skill-badge"><i class="fab fa-css3-alt"></i> CSS</div>
+                    <div class="skill-badge"><i class="fab fa-js-square"></i> JavaScript</div>
+                    <div class="skill-badge"><i class="fab fa-java"></i> Java</div>
+                    <div class="skill-badge"><i class="fas fa-microchip"></i> Embedded C/C++</div>
+                    <div class="skill-badge"><i class="fas fa-database"></i> SQL</div>
+                    <div class="skill-badge"><i class="fas fa-robot"></i> Robotics</div>
+                    <div class="skill-badge"><i class="fas fa-wifi"></i> IoT</div>
+                    <div class="skill-badge"><i class="fas fa-cogs"></i> Embedded Systems</div>
+                    <div class="skill-badge"><i class="fas fa-brain"></i> Generative AI</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Experience Section -->
+        <section id="experience" class="glass-container">
+            <h3>Professional Experience</h3>
+            <div class="experience-list">
+                <!-- CodSoft Internship -->
+                <div class="experience-item">
+                    <h4>Java Developer Intern</h4>
+                    <span class="virtual-internship">CodSoft (Virtual) | June 2024 – July 2024</span>
+                    <ul>
+                        <li>Designed, developed, and tested Java-based applications and features under the guidance of senior developers.</li>
+                        <li>Identified and resolved software issues by debugging code and applying optimized solutions.</li>
+                        <li>Created and managed SQL queries and performed CRUD operations to interact with relational databases.</li>
+                        <li>Worked collaboratively in an Agile/Scrum environment to deliver project milestones and maintain timely deliveries.</li>
+                        <li>Utilized Git for code management, version control, and collaboration within team repositories.</li>
+                    </ul>
+                </div>
+                <!-- Oasis Infobyte Internship -->
+                <div class="experience-item">
+                    <h4>Web Developer Intern</h4>
+                    <span class="virtual-internship">Oasis Infobyte (Virtual) | June 2024 – July 2024</span>
+                    <ul>
+                        <li>Collaborated with cross-functional teams to design, develop, and maintain user-friendly websites and web applications, ensuring seamless functionality.</li>
+                        <li>Conducted thorough testing and quality assurance, ensuring websites met performance standards and client requirements.</li>
+                        <li>Participated in brainstorming sessions to suggest innovative solutions for improving website functionality and aesthetics.</li>
+                        <li>Documented development processes and provided post-launch support for troubleshooting and updates.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workshops and Certifications Section -->
+        <section id="workshops" class="glass-container">
+            <h3>Workshops & Certifications</h3>
+            <div class="blog-grid">
+                <!-- Workshops -->
+                <div class="blog-card glass-effect">
+                    <h4>Workshop on AI for Students</h4>
+                    <p>NxtWave | 2024</p>
+                </div>
+                <div class="blog-card glass-effect">
+                    <h4>VLSI EXPO</h4>
+                    <p>MLR Institutions of Technology, Hyderabad | 2023</p>
+                </div>
+                <div class="blog-card glass-effect">
+                    <h4>Bootcamp on Artificial Intelligence</h4>
+                    <p>DevTown | 2022</p>
+                </div>
+                <!-- Certifications -->
+                <div class="blog-card glass-effect">
+                    <h4>Industrial Training Programme on Embedded System</h4>
+                    <p>RKJ Technologies Pvt Ltd, Hyderabad | 2021-2022</p>
+                </div>
+                <div class="blog-card glass-effect">
+                    <h4>JavaScript Basics for Beginners</h4>
+                    <p>Udemy | June 2025</p>
+                </div>
+                <div class="blog-card glass-effect">
+                    <h4>Core Java Programming</h4>
+                    <p>Udemy | June 2025</p>
+                </div>
+                <div class="blog-card glass-effect">
+                    <h4>The Complete SQL Bootcamp</h4>
+                    <p>Udemy | June 2025</p>
+                </div>
+                <div class="blog-card glass-effect">
+                    <h4>Programming in Java</h4>
+                    <p>NPTEL | April 2024</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="glass-container">
+            <h3>Achievements</h3>
+            <div class="resume-highlights">
+                <h4>Highlights</h4>
+                <ul>
+                    <li><i class="fas fa-medal"></i> **Problem Solver - Silver Badge | CodeChef:** Recognized for solving over 250 problems on Java, Python, HTML, CSS & SQL.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="glass-container">
+            <h3>Contact Me</h3>
+            <form action="#">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-button">Send Message</button>
+            </form>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/aditya-mergu-521942216/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:adityamergu2004@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/aditya-mergu-521942216/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:adityamergu2004@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p>&copy; 2025 Aditya Mergu. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const containers = document.querySelectorAll('.glass-container');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        entry.target.classList.remove('hidden');
+                    } else {
+                        entry.target.classList.add('hidden');
+                        entry.target.classList.remove('visible');
+                    }
+                });
+            }, observerOptions);
+
+            containers.forEach(container => {
+                container.classList.add('hidden');
+                observer.observe(container);
+            });
+        });
+    </script>
+</body>
+</html>
